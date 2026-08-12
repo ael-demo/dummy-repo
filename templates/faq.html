@@ -1,0 +1,228 @@
+{% extends "base.html" %}
+
+{% block title %}FAQ & Help - TechStore Online{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div class="faq">
+        <div class="faq__header">
+            <h1 class="faq__title">Frequently Asked Questions</h1>
+            <p class="faq__subtitle">
+                Answers to common questions about browsing our catalog, using filters,
+                managing your cart, checking out, and tracking past orders.
+            </p>
+        </div>
+
+        <div class="faq__categories">
+            <div class="faq__category">
+                <h2 class="faq__category-title">Browsing Products</h2>
+                <div class="faq__list">
+                    <details class="faq__item">
+                        <summary class="faq__question">
+                            How do I find products I'm interested in?
+                            <span class="faq__question-icon">+</span>
+                        </summary>
+                        <p class="faq__answer">
+                            Use the <strong>Catalog</strong> link in the navigation bar to browse
+                            everything, or pick a category (Laptops, Smartphones, Headphones,
+                            Smartwatches, Cameras) from the homepage sidebar or footer. You can
+                            also use the search bar at the top of every page to look up a product
+                            by name, brand, or category.
+                        </p>
+                    </details>
+                    <details class="faq__item">
+                        <summary class="faq__question">
+                            How do I see full details, specs, and reviews for a product?
+                            <span class="faq__question-icon">+</span>
+                        </summary>
+                        <p class="faq__answer">
+                            Click a product's image, title, or price on any product card to open
+                            its detail page. There you'll find the full description, a
+                            specifications table, customer reviews, and similar products from the
+                            same category.
+                        </p>
+                    </details>
+                    <details class="faq__item">
+                        <summary class="faq__question">
+                            Are the products, brands, and prices on this site real?
+                            <span class="faq__question-icon">+</span>
+                        </summary>
+                        <p class="faq__answer">
+                            No. TechStore Online is a demonstration site built for training and
+                            educational purposes. All product names, brands, and prices are
+                            fictitious, and no real products are sold here — see the notice in the
+                            footer for details.
+                        </p>
+                    </details>
+                </div>
+            </div>
+
+            <div class="faq__category">
+                <h2 class="faq__category-title">Using Filters</h2>
+                <div class="faq__list">
+                    <details class="faq__item">
+                        <summary class="faq__question">
+                            How do the filters on the Catalog page work?
+                            <span class="faq__question-icon">+</span>
+                        </summary>
+                        <p class="faq__answer">
+                            On the Catalog page, use the sidebar to check a category, brand,
+                            maximum price, or minimum rating. The product grid updates
+                            automatically as soon as you check a filter — there's no separate
+                            "Apply" button to click.
+                        </p>
+                    </details>
+                    <details class="faq__item">
+                        <summary class="faq__question">
+                            Can I combine multiple filters at once?
+                            <span class="faq__question-icon">+</span>
+                        </summary>
+                        <p class="faq__answer">
+                            Yes — category, brand, price, and rating filters all work together to
+                            narrow down the results, so you can, for example, view only
+                            Smartwatches from a specific brand under a specific price.
+                        </p>
+                    </details>
+                    <details class="faq__item">
+                        <summary class="faq__question">
+                            How do I sort results or start over with a clean search?
+                            <span class="faq__question-icon">+</span>
+                        </summary>
+                        <p class="faq__answer">
+                            Use the sort dropdown above the product grid to order results by name,
+                            price, or rating. Click <strong>Clear Filters</strong> in the sidebar to
+                            remove every filter and see the full catalog again (your chosen sort
+                            order is kept).
+                        </p>
+                    </details>
+                </div>
+            </div>
+
+            <div class="faq__category">
+                <h2 class="faq__category-title">Adding to Cart</h2>
+                <div class="faq__list">
+                    <details class="faq__item">
+                        <summary class="faq__question">
+                            How do I add an item to my cart?
+                            <span class="faq__question-icon">+</span>
+                        </summary>
+                        <p class="faq__answer">
+                            Click <strong>Add to Cart</strong> on any product card or on the
+                            product detail page. The cart icon in the navigation bar updates
+                            immediately to show your total item count.
+                        </p>
+                    </details>
+                    <details class="faq__item">
+                        <summary class="faq__question">
+                            What happens if I add the same product more than once?
+                            <span class="faq__question-icon">+</span>
+                        </summary>
+                        <p class="faq__answer">
+                            The quantity for that product in your cart increases — it won't create
+                            duplicate rows or overwrite what's already there.
+                        </p>
+                    </details>
+                    <details class="faq__item">
+                        <summary class="faq__question">
+                            How do I change the quantity or remove an item?
+                            <span class="faq__question-icon">+</span>
+                        </summary>
+                        <p class="faq__answer">
+                            Open your <strong>Cart</strong> from the navigation bar. Each item has
+                            quantity controls and a remove option — your subtotal and totals update
+                            right away.
+                        </p>
+                    </details>
+                </div>
+            </div>
+
+            <div class="faq__category">
+                <h2 class="faq__category-title">Checking Out</h2>
+                <div class="faq__list">
+                    <details class="faq__item">
+                        <summary class="faq__question">
+                            How is my order total calculated?
+                            <span class="faq__question-icon">+</span>
+                        </summary>
+                        <p class="faq__answer">
+                            Your total is your cart subtotal, plus 8% tax on that subtotal, plus
+                            shipping. Shipping is a flat $15, or <strong>free</strong> when your
+                            subtotal is over $1,000. Tax is calculated before shipping is added, so
+                            shipping itself is never taxed.
+                        </p>
+                    </details>
+                    <details class="faq__item">
+                        <summary class="faq__question">
+                            What information do I need to provide at checkout?
+                            <span class="faq__question-icon">+</span>
+                        </summary>
+                        <p class="faq__answer">
+                            Your name, email, street address, city, and ZIP code are required;
+                            state is optional. You can't submit the checkout form without a
+                            non-empty cart and those required fields filled in.
+                        </p>
+                    </details>
+                    <details class="faq__item">
+                        <summary class="faq__question">
+                            Is any real payment collected?
+                            <span class="faq__question-icon">+</span>
+                        </summary>
+                        <p class="faq__answer">
+                            No. Checkout on this demo site is fully simulated — no payment
+                            gateway is used and no card details are collected or charged.
+                        </p>
+                    </details>
+                </div>
+            </div>
+
+            <div class="faq__category">
+                <h2 class="faq__category-title">Order History</h2>
+                <div class="faq__list">
+                    <details class="faq__item">
+                        <summary class="faq__question">
+                            Where can I see my past orders?
+                            <span class="faq__question-icon">+</span>
+                        </summary>
+                        <p class="faq__answer">
+                            Open <strong>Account</strong> from the navigation bar to see your order
+                            history, including each order's date and status.
+                        </p>
+                    </details>
+                    <details class="faq__item">
+                        <summary class="faq__question">
+                            How do I see the shipping address or price breakdown for an order?
+                            <span class="faq__question-icon">+</span>
+                        </summary>
+                        <p class="faq__answer">
+                            Click <strong>View Details</strong> on any order in your Account page
+                            to expand its shipping address and a full subtotal/tax/shipping/total
+                            breakdown.
+                        </p>
+                    </details>
+                    <details class="faq__item">
+                        <summary class="faq__question">
+                            What do the order status labels mean?
+                            <span class="faq__question-icon">+</span>
+                        </summary>
+                        <p class="faq__answer">
+                            Orders move through <strong>Pending</strong>,
+                            <strong>Processing</strong>, <strong>Shipped</strong>, and
+                            <strong>Delivered</strong> as they're fulfilled. A new order always
+                            starts as Pending right after checkout.
+                        </p>
+                    </details>
+                </div>
+            </div>
+        </div>
+
+        <div class="faq__contact">
+            <h2 class="faq__contact-title">Still need help?</h2>
+            <p class="faq__contact-text">
+                Our support team is happy to help — reach out any time.<br>
+                support@techstoreonline.com &nbsp;|&nbsp; 1-800-DEMO-SHOP
+            </p>
+            <a href="{{ url_for('catalog') }}" class="btn btn--primary">Browse Catalog</a>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+
+{% block title %}Order Confirmation - TechStore Online{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div class="confirmation">
+        <div class="confirmation__icon">
+            <svg width="80" height="80" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2">
+                <circle cx="12" cy="12" r="10"/>
+                <path d="M8 12l3 3 5-5"/>
+            </svg>
+        </div>
+
+        <h1 class="confirmation__title">Order Placed Successfully!</h1>
+        <p class="confirmation__message">Thank you for your order. Check your email for confirmation.</p>
+
+        <div class="confirmation__details">
+            <p><strong>Order ID:</strong> #{{ order.id }}</p>
+            <p><strong>Total:</strong> ${{ "%.2f"|format(order.total) }}</p>
+            <p><strong>Email:</strong> {{ order.customer_email }}</p>
+        </div>
+
+        <div class="confirmation__actions">
+            <a href="{{ url_for('catalog') }}" class="btn btn--primary">Continue Shopping</a>
+            <a href="{{ url_for('account') }}" class="btn btn--secondary">View My Orders</a>
+        </div>
+    </div>
+</div>
+{% endblock %}

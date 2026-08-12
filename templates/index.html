@@ -1,0 +1,157 @@
+{% extends "base.html" %}
+
+{% block title %}TechStore Online - Shop Latest Electronics{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div class="main-layout">
+        <!-- LEFT SIDEBAR - Categories -->
+        <aside class="sidebar">
+            <h3 class="sidebar__title">Categories</h3>
+            <ul class="sidebar__menu">
+                {% for category in categories %}
+                <li class="sidebar__item">
+                    <a href="{{ url_for('catalog', category=category.name) }}" class="sidebar__link">
+                        <span>{{ category.name }}</span>
+                        <span>›</span>
+                    </a>
+                </li>
+                {% endfor %}
+            </ul>
+        </aside>
+
+        <!-- MAIN CONTENT AREA -->
+        <main class="main-content">
+            <!-- Hero Banner -->
+            <a href="{{ url_for('catalog') }}" class="hero-banner">
+                <img src="/static/images/hero_banner.png" alt="Christmas Sale - 50% Off Select Items" class="hero-banner__full-image">
+            </a>
+
+            <!-- Promo Cards -->
+            <div class="promo-cards">
+                <a href="{{ url_for('catalog', category='Laptops') }}" class="promo-card" style="background: #fce4ec;">
+                    <p class="promo-card__label">UP TO 30% OFF</p>
+                    <h3 class="promo-card__title">Premium</h3>
+                    <p class="promo-card__subtitle">Laptops</p>
+                    {% if categories %}
+                    <img src="/static/images/laptop.png" alt="Laptop" class="promo-card__image">
+                    {% endif %}
+                </a>
+
+                <a href="{{ url_for('catalog', category='Smartwatches') }}" class="promo-card" style="background: #f5f5f5;">
+                    <p class="promo-card__label">EXPLORE</p>
+                    <h3 class="promo-card__title">Iconic</h3>
+                    <p class="promo-card__subtitle">Smartwatches</p>
+                    <img src="/static/images/smartwatch.png" alt="Watch" class="promo-card__image">
+                </a>
+
+                <a href="{{ url_for('catalog', category='Cameras') }}" class="promo-card" style="background: #e8f5e9;">
+                    <p class="promo-card__label">DON'T MISS THE</p>
+                    <h3 class="promo-card__title">Year End Sell</h3>
+                    <p class="promo-card__subtitle">7 days left</p>
+                    <img src="/static/images/camera.png" alt="Camera" class="promo-card__image">
+                </a>
+            </div>
+
+            <!-- Deals of the Day -->
+            <div class="section">
+                <div class="section-header">
+                    <h2 class="section-header__title">Deals of the Day</h2>
+                    <div class="section-header__timer">
+                        <span id="countdown">20 : 45 : 12</span> Left
+                    </div>
+                    <a href="{{ url_for('catalog') }}" class="section-header__link">View All Deals</a>
+                </div>
+
+                <div class="products-grid">
+                    {% for product in featured_products %}
+                    <div class="product-card">
+                        <a href="{{ url_for('product_detail', product_id=product.id) }}" class="product-card__link">
+                        <div class="product-card__image-wrapper">
+                            <img src="{{ product.image_url }}" alt="{{ product.name }}" class="product-card__image">
+                            {% if product.original_price %}
+                            <span class="product-card__badge">Sale</span>
+                            {% endif %}
+                        </div>
+                        <div class="product-card__content">
+                            <p class="product-card__brand">{{ product.brand }}</p>
+                            <h3 class="product-card__title">{{ product.name }}</h3>
+                            <div class="product-card__rating">
+                                <div class="stars">
+                                    {% set stars = product.rating | round | int %}
+                                    {% for i in range(5) %}
+                                        <span class="star {% if i < stars %}star--filled{% endif %}">★</span>
+                                    {% endfor %}
+                                </div>
+                                <span class="product-card__reviews">({{ product.review_count }})</span>
+                            </div>
+                            <div class="product-card__price">
+                                <span class="product-card__price--current">${{ "%.2f"|format(product.price) }}</span>
+                                {% if product.original_price %}
+                                <span class="product-card__price--original">${{ "%.2f"|format(product.original_price) }}</span>
+                                {% endif %}
+                            </div>
+                        </div>
+                        </a>
+                        <div class="product-card__actions">
+                            <button class="btn btn--primary btn--small btn--block" onclick="addToCart({{ product.id }}, 1)">Add to Cart</button>
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+        </main>
+
+        <!-- RIGHT SIDEBAR - Recently Viewed & Suggestions -->
+        <aside class="right-sidebar">
+            <!-- Recently Viewed -->
+            <div class="widget">
+                <h3 class="widget__title">Recently Viewed</h3>
+                {% if featured_products and featured_products|length > 0 %}
+                <div class="widget__product">
+                    <img src="{{ featured_products[0].image_url }}" alt="{{ featured_products[0].name }}" class="widget__product-image">
+                    <a href="#" class="widget__product-link">See your browsing history</a>
+                </div>
+                {% else %}
+                <p style="text-align: center; color: #999; font-size: 13px;">No items viewed yet</p>
+                {% endif %}
+            </div>
+
+            <!-- Suggestions for You -->
+            <div class="widget">
+                <h3 class="widget__title">Suggestions for You</h3>
+                {% if featured_products and featured_products|length > 1 %}
+                <div class="widget__product">
+                    <img src="{{ featured_products[1].image_url }}" alt="{{ featured_products[1].name }}" class="widget__product-image">
+                    <p style="font-size: 14px; font-weight: 600; margin-bottom: 5px;">{{ featured_products[1].name }}</p>
+                    <p style="font-size: 16px; font-weight: 700; color: #333;">${{ "%.2f"|format(featured_products[1].price) }}</p>
+                    <a href="{{ url_for('product_detail', product_id=featured_products[1].id) }}" class="widget__product-link">Watch more</a>
+                </div>
+                {% endif %}
+            </div>
+        </aside>
+    </div>
+</div>
+
+<script>
+// Countdown Timer
+function updateCountdown() {
+    const hours = Math.floor(Math.random() * 24);
+    const minutes = Math.floor(Math.random() * 60);
+    const seconds = Math.floor(Math.random() * 60);
+
+    const timeString =
+        String(hours).padStart(2, '0') + ' : ' +
+        String(minutes).padStart(2, '0') + ' : ' +
+        String(seconds).padStart(2, '0');
+
+    const countdownEl = document.getElementById('countdown');
+    if (countdownEl) {
+        countdownEl.textContent = '20 : 45 : 12'; // Static for demo
+    }
+}
+
+updateCountdown();
+setInterval(updateCountdown, 1000);
+</script>
+{% endblock %}

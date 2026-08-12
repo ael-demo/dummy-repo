@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+
+{% block title %}Search Results for "{{ query }}" - TechStore Online{% endblock %}
+
+{% block content %}
+<div class="container">
+    <h1 class="page-title">Search Results for "{{ query }}"</h1>
+    <p class="search-results-count">Found {{ result_count }} product{{ 's' if result_count != 1 else '' }}</p>
+
+    {% if products %}
+    <div class="products-grid">
+        {% for product in products %}
+        <div class="product-card">
+            <a href="{{ url_for('product_detail', product_id=product.id) }}" class="product-card__link">
+            <div class="product-card__image-wrapper">
+                <img src="{{ product.image_url }}" alt="{{ product.name }}" class="product-card__image">
+                {% if product.original_price %}
+                <span class="product-card__badge">Sale</span>
+                {% endif %}
+            </div>
+            <div class="product-card__content">
+                <p class="product-card__brand">{{ product.brand }}</p>
+                <h3 class="product-card__title">{{ product.name }}</h3>
+                <div class="product-card__rating">
+                    <div class="stars">
+                        {% set stars = product.rating | round | int %}
+                        {% for i in range(5) %}
+                            <span class="star {% if i < stars %}star--filled{% endif %}">★</span>
+                        {% endfor %}
+                    </div>
+                    <span class="product-card__reviews">({{ product.review_count }})</span>
+                </div>
+                <div class="product-card__price">
+                    {% if product.original_price %}
+                    <span class="product-card__price--original">${{ "%.2f"|format(product.original_price) }}</span>
+                    {% endif %}
+                    <span class="product-card__price--current">${{ "%.2f"|format(product.price) }}</span>
+                </div>
+            </div>
+            </a>
+            <div class="product-card__actions" style="padding: 0 14px 14px">
+                <button class="btn btn--primary btn--small" onclick="addToCart({{ product.id }}, 1)">Add to Cart</button>
+                <a href="{{ url_for('product_detail', product_id=product.id) }}" class="btn btn--secondary btn--small">View</a>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+    {% else %}
+    <div class="empty-state">
+        <svg width="120" height="120" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1">
+            <circle cx="11" cy="11" r="8"/>
+            <path d="M21 21l-4.35-4.35"/>
+        </svg>
+        <h2>No Products Found</h2>
+        <p>Try different keywords or browse our categories.</p>
+        <a href="{{ url_for('catalog') }}" class="btn btn--primary">Browse All Products</a>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}

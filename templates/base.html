@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}TechStore Online - Premium Tech. Unbeatable Prices.{% endblock %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <header class="header">
+        <nav class="nav container">
+            <div class="nav__brand">
+                <a href="{{ url_for('index') }}" class="nav__logo">TechStore Online</a>
+            </div>
+
+            <div class="nav__menu">
+                <ul class="nav__list">
+                    <li><a href="{{ url_for('index') }}" class="nav__link">Home</a></li>
+                    <li><a href="{{ url_for('catalog') }}" class="nav__link">Catalog</a></li>
+                    <li><a href="{{ url_for('cart') }}" class="nav__link">Cart</a></li>
+                    <li><a href="{{ url_for('account') }}" class="nav__link">Account</a></li>
+                    <li><a href="{{ url_for('faq') }}" class="nav__link">FAQ</a></li>
+                </ul>
+            </div>
+
+            <form action="{{ url_for('search') }}" method="get" class="nav__search">
+                <input
+                    type="text"
+                    name="q"
+                    placeholder="Search products..."
+                    class="nav__search-input"
+                    value="{{ request.args.get('q', '') }}"
+                >
+                <button type="submit" class="nav__search-btn" aria-label="Search">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="11" cy="11" r="8"/>
+                        <path d="M21 21l-4.35-4.35"/>
+                    </svg>
+                </button>
+            </form>
+
+            <div class="nav__cart">
+                <a href="{{ url_for('cart') }}" class="nav__cart-link">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                        <circle cx="9" cy="21" r="1"/>
+                        <circle cx="20" cy="21" r="1"/>
+                        <path d="M1 1h4l2.68 13.39a2 2 0 002 1.61h9.72a2 2 0 002-1.61L23 6H6"/>
+                    </svg>
+                    <span class="nav__cart-badge" id="cart-badge">{{ cart_count }}</span>
+                </a>
+            </div>
+        </nav>
+    </header>
+
+    <main class="main">
+        {% block content %}{% endblock %}
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer__content">
+                <div class="footer__section">
+                    <h3 class="footer__title">TechStore Online</h3>
+                    <p class="footer__text">Your trusted destination for premium tech products at unbeatable prices.</p>
+                </div>
+
+                <div class="footer__section">
+                    <h3 class="footer__title">Shop</h3>
+                    <ul class="footer__links">
+                        <li><a href="{{ url_for('catalog', category='Laptops') }}">Laptops</a></li>
+                        <li><a href="{{ url_for('catalog', category='Smartphones') }}">Smartphones</a></li>
+                        <li><a href="{{ url_for('catalog', category='Headphones') }}">Headphones</a></li>
+                        <li><a href="{{ url_for('catalog', category='Smartwatches') }}">Smartwatches</a></li>
+                        <li><a href="{{ url_for('catalog', category='Cameras') }}">Cameras</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer__section">
+                    <h3 class="footer__title">Contact</h3>
+                    <ul class="footer__links">
+                        <li>Email: support@techstoreonline.com</li>
+                        <li>Phone: 1-800-DEMO-SHOP</li>
+                        <li>Hours: Mon-Fri 9AM-6PM EST</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="footer__bottom">
+                <p>&copy; 2024 TechStore Online. This is a demonstration project for educational purposes.</p>
+                <p class="footer__disclaimer">
+                    <strong>⚠️ DEMO SITE NOTICE:</strong> This is a fictitious e-commerce website created for training and educational purposes only.
+                    All product names, brands, prices, and content are completely fictitious and used solely for demonstration.
+                    No actual products are sold here. Not affiliated with any real companies or brands.
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <div id="notification" class="notification"></div>
+
+    <script src="{{ url_for('static', filename='js/cart.js') }}"></script>
+    {% block scripts %}{% endblock %}
+</body>
+</html>

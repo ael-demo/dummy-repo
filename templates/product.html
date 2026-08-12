@@ -1,0 +1,185 @@
+{% extends "base.html" %}
+
+{% block title %}{{ product.name }} - TechStore Online{% endblock %}
+
+{% block content %}
+<div class="container">
+    <!-- Breadcrumb Navigation -->
+    <nav class="breadcrumb">
+        <a href="{{ url_for('index') }}">Home</a> ›
+        <a href="{{ url_for('catalog', category=product.category) }}">{{ product.category }}</a> ›
+        <span>{{ product.name }}</span>
+    </nav>
+
+    <!-- Product Detail Section -->
+    <div class="product-detail">
+        <div class="product-detail__image">
+            <img src="{{ product.image_url }}" alt="{{ product.name }}">
+        </div>
+
+        <div class="product-detail__info">
+            <p class="product-detail__brand">{{ product.brand }}</p>
+            <h1 class="product-detail__title">{{ product.name }}</h1>
+
+            <div class="product-detail__rating">
+                <div class="stars">
+                    {% set stars = product.rating | round | int %}
+                    {% for i in range(5) %}
+                        <span class="star {% if i < stars %}star--filled{% endif %}">★</span>
+                    {% endfor %}
+                </div>
+                <span class="rating-value">{{ "%.1f"|format(product.rating) }}</span>
+                <a href="#reviews" class="review-link">({{ product.review_count }} reviews)</a>
+            </div>
+
+            <div class="product-detail__price">
+                <span class="price--current">${{ "%.2f"|format(product.price) }}</span>
+                {% if product.original_price %}
+                <span class="price--original">${{ "%.2f"|format(product.original_price) }}</span>
+                <span class="price--discount">{{ ((1 - product.price / product.original_price) * 100) | round | int }}% OFF</span>
+                {% endif %}
+            </div>
+
+            <div class="product-detail__stock">
+                {% if product.stock_quantity > 10 %}
+                <span class="stock stock--in">In Stock</span>
+                {% elif product.stock_quantity > 0 %}
+                <span class="stock stock--low">Only {{ product.stock_quantity }} left in stock</span>
+                {% else %}
+                <span class="stock stock--out">Out of Stock</span>
+                {% endif %}
+            </div>
+
+            <p class="product-detail__description">{{ product.description }}</p>
+
+            {% if product.stock_quantity > 0 %}
+            <div class="product-detail__actions">
+                <div class="quantity-selector">
+                    <button class="quantity-btn" onclick="decrementQuantity()">−</button>
+                    <input type="number" id="quantity" value="1" min="1" max="{{ product.stock_quantity }}" class="quantity-input">
+                    <button class="quantity-btn" onclick="incrementQuantity({{ product.stock_quantity }})">+</button>
+                </div>
+                <button class="btn btn--primary btn--large" onclick="addToCartFromDetail({{ product.id }})">Add to Cart</button>
+                <button class="btn btn--secondary btn--large">Add to Wishlist</button>
+            </div>
+            {% else %}
+            <button class="btn btn--primary btn--large" disabled style="opacity: 0.5; cursor: not-allowed;">Out of Stock</button>
+            {% endif %}
+        </div>
+    </div>
+
+    <!-- Specifications Section -->
+    {% if specifications %}
+    <div class="section">
+        <h2 class="section__title">Specifications</h2>
+        <div class="specifications">
+            {% for key, value in specifications.items() %}
+            <div class="spec-row">
+                <div class="spec-row__label">{{ key }}</div>
+                <div class="spec-row__value">{{ value }}</div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+    {% endif %}
+
+    <!-- Customer Reviews Section -->
+    <div class="section" id="reviews">
+        <h2 class="section__title">Customer Reviews ({{ product.review_count }})</h2>
+
+        {% if reviews %}
+        <div class="reviews">
+            {% for review in reviews %}
+            <div class="review">
+                <div class="review__header">
+                    <div class="review__rating">
+                        {% for i in range(5) %}
+                            <span class="star {% if i < review.rating %}star--filled{% endif %}">★</span>
+                        {% endfor %}
+                    </div>
+                    <span class="review__author">{{ review.reviewer_name }}</span>
+                    <span class="review__date">{{ review.created_at[:10] }}</span>
+                </div>
+                {% if review.title %}
+                <h4 class="review__title">{{ review.title }}</h4>
+                {% endif %}
+                <p class="review__comment">{{ review.comment }}</p>
+                <div class="review__helpful">
+                    Helpful ({{ review.helpful_count }})
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+        {% else %}
+        <div style="text-align: center; padding: 40px; background: var(--bg-white); border-radius: var(--radius-md); box-shadow: var(--shadow-sm);">
+            <p style="font-size: 14px; color: var(--text-medium);">No reviews yet. Be the first to review this product!</p>
+        </div>
+        {% endif %}
+    </div>
+
+    <!-- Related Products Section -->
+    {% if related_products %}
+    <div class="section">
+        <h2 class="section__title">You May Also Like</h2>
+        <div class="products-grid">
+            {% for related in related_products %}
+            <div class="product-card">
+                <a href="{{ url_for('product_detail', product_id=related.id) }}" class="product-card__link">
+                <div class="product-card__image-wrapper">
+                    <img src="{{ related.image_url }}" alt="{{ related.name }}" class="product-card__image">
+                    {% if related.original_price %}
+                    <span class="product-card__badge">Sale</span>
+                    {% endif %}
+                </div>
+                <p class="product-card__brand">{{ related.brand }}</p>
+                <h3 class="product-card__title">{{ related.name }}</h3>
+                <div class="product-card__rating">
+                    <div class="stars">
+                        {% set stars = related.rating | round | int %}
+                        {% for i in range(5) %}
+                            <span class="star {% if i < stars %}star--filled{% endif %}">★</span>
+                        {% endfor %}
+                    </div>
+                    <span class="product-card__reviews">({{ related.review_count }})</span>
+                </div>
+                <div class="product-card__price">
+                    <span class="product-card__price--current">${{ "%.2f"|format(related.price) }}</span>
+                    {% if related.original_price %}
+                    <span class="product-card__price--original">${{ "%.2f"|format(related.original_price) }}</span>
+                    {% endif %}
+                </div>
+                </a>
+                <div class="product-card__actions">
+                    <button class="btn btn--primary btn--small btn--block" onclick="addToCart({{ related.id }}, 1)">Add to Cart</button>
+                    <a href="{{ url_for('product_detail', product_id=related.id) }}" class="btn btn--secondary btn--small btn--block">View Details</a>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+    {% endif %}
+</div>
+
+<script>
+function incrementQuantity(max) {
+    const input = document.getElementById('quantity');
+    const current = parseInt(input.value);
+    if (current < max) {
+        input.value = current + 1;
+    }
+}
+
+function decrementQuantity() {
+    const input = document.getElementById('quantity');
+    const current = parseInt(input.value);
+    if (current > 1) {
+        input.value = current - 1;
+    }
+}
+
+function addToCartFromDetail(productId) {
+    const quantity = parseInt(document.getElementById('quantity').value);
+    addToCart(productId, quantity);
+}
+</script>
+{% endblock %}
